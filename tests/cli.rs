@@ -563,6 +563,26 @@ fn datas() {
     assert_eq!(out["meta"]["tables"].as_array().unwrap().len(), 2);
     assert_eq!(out["params"]["META_GET_FLG"], "Y");
 
+    // Without --no-explanation the explanation flag is not sent
+    let plain = server.mock(|when, then| {
+        when.method(POST).path("/getStatsDatas");
+        then.status(200).body(STATS_DATAS);
+    });
+    let out = stdout(&estat(
+        Some(&server),
+        &[
+            "datas",
+            "--request",
+            "statsDataId=0003448237&cdArea=13000",
+            "--request",
+            "dataSetId=ds-1&cdTime=1601",
+            "--no-annotation",
+        ],
+    ));
+    plain.assert();
+    mock.assert_hits(1);
+    assert_eq!(out["rows"].as_array().unwrap().len(), 6);
+
     // A request needs a table or dataset ID; nothing is sent
     let (code, error) = failure(&estat(None, &["datas", "--request", "cdArea=13000"]));
     assert_eq!(code, 2);
