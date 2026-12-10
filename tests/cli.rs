@@ -529,10 +529,10 @@ fn datas() {
     let mock = server.mock(|when, then| {
         when.method(POST)
             .path("/getStatsDatas")
-            .x_www_form_urlencoded_tuple("appId", "test-id")
-            .x_www_form_urlencoded_tuple("annotationGetFlg", "N")
-            .x_www_form_urlencoded_tuple("explanationGetFlg", "N")
-            .x_www_form_urlencoded_tuple(
+            .form_urlencoded_tuple("appId", "test-id")
+            .form_urlencoded_tuple("annotationGetFlg", "N")
+            .form_urlencoded_tuple("explanationGetFlg", "N")
+            .form_urlencoded_tuple(
                 "statsDatasSpec",
                 r#"[{"statsDataId":"0003448237","cdArea":"13000"},{"dataSetId":"ds-1","cdTime":"1601"}]"#,
             );
@@ -580,7 +580,7 @@ fn datas() {
         ],
     ));
     plain.assert();
-    mock.assert_hits(1);
+    mock.assert_calls(1);
     assert_eq!(out["rows"].as_array().unwrap().len(), 6);
 
     // A request needs a table or dataset ID; nothing is sent
@@ -641,27 +641,27 @@ fn register_and_delete_dataset() {
     let register = server.mock(|when, then| {
         when.method(POST)
             .path("/postDataset")
-            .x_www_form_urlencoded_tuple("processMode", "E")
-            .x_www_form_urlencoded_tuple("statsDataId", "0003448237")
-            .x_www_form_urlencoded_tuple("dataSetId", "estat-api-test")
-            .x_www_form_urlencoded_tuple("dataSetName", "estat-api test")
-            .x_www_form_urlencoded_tuple("openSpecified", "1")
-            .x_www_form_urlencoded_tuple("cdArea", "13000");
+            .form_urlencoded_tuple("processMode", "E")
+            .form_urlencoded_tuple("statsDataId", "0003448237")
+            .form_urlencoded_tuple("dataSetId", "estat-api-test")
+            .form_urlencoded_tuple("dataSetName", "estat-api test")
+            .form_urlencoded_tuple("openSpecified", "1")
+            .form_urlencoded_tuple("cdArea", "13000");
         then.status(200).body(POST_DATASET);
     });
     let generated = server.mock(|when, then| {
         when.method(POST)
             .path("/postDataset")
-            .x_www_form_urlencoded_tuple("processMode", "E")
-            .x_www_form_urlencoded_tuple("openSpecified", "0")
-            .x_www_form_urlencoded_tuple("lvArea", "1");
+            .form_urlencoded_tuple("processMode", "E")
+            .form_urlencoded_tuple("openSpecified", "0")
+            .form_urlencoded_tuple("lvArea", "1");
         then.status(200).body(POST_DATASET);
     });
     let delete = server.mock(|when, then| {
         when.method(POST)
             .path("/postDataset")
-            .x_www_form_urlencoded_tuple("processMode", "D")
-            .x_www_form_urlencoded_tuple("dataSetId", "estat-api-test");
+            .form_urlencoded_tuple("processMode", "D")
+            .form_urlencoded_tuple("dataSetId", "estat-api-test");
         then.status(200)
             .body(POST_DATASET.replace(r#"mode="add""#, r#"mode="delete""#));
     });

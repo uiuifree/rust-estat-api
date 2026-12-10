@@ -44,4 +44,4 @@ all-features = true
 
 [dev-dependencies]
 tokio = { version = "1.48", features = ["full"] }
-httpmock = "0.7"
+httpmock = "0.9"
