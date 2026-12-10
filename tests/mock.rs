@@ -486,11 +486,11 @@ async fn stats_datas_posts_the_spec() {
         .mock_async(|when, then| {
             when.method(POST)
                 .path("/getStatsDatas")
-                .x_www_form_urlencoded_tuple("appId", "test-id")
-                .x_www_form_urlencoded_tuple("explanationGetFlg", "N")
-                .x_www_form_urlencoded_tuple("annotationGetFlg", "Y")
-                .x_www_form_urlencoded_tuple("replaceSpChar", "1")
-                .x_www_form_urlencoded_tuple("statsDatasSpec", params.spec());
+                .form_urlencoded_tuple("appId", "test-id")
+                .form_urlencoded_tuple("explanationGetFlg", "N")
+                .form_urlencoded_tuple("annotationGetFlg", "Y")
+                .form_urlencoded_tuple("replaceSpChar", "1")
+                .form_urlencoded_tuple("statsDatasSpec", params.spec());
             then.status(200).body(STATS_DATAS);
         })
         .await;
@@ -624,16 +624,16 @@ async fn post_dataset_register_and_delete() {
         .mock_async(|when, then| {
             when.method(POST)
                 .path("/postDataset")
-                .x_www_form_urlencoded_tuple("appId", "test-id")
-                .x_www_form_urlencoded_tuple("processMode", "E")
-                .x_www_form_urlencoded_tuple("statsDataId", "0003448237")
-                .x_www_form_urlencoded_tuple("dataSetId", "estat-api-test")
-                .x_www_form_urlencoded_tuple("dataSetName", "estat-api test")
-                .x_www_form_urlencoded_tuple("openSpecified", "0")
-                .x_www_form_urlencoded_tuple("cdArea", "13000")
-                .x_www_form_urlencoded_tuple("lvTab", "1")
-                .x_www_form_urlencoded_tuple("cdTimeFrom", "1601")
-                .x_www_form_urlencoded_tuple("cdTimeTo", "max");
+                .form_urlencoded_tuple("appId", "test-id")
+                .form_urlencoded_tuple("processMode", "E")
+                .form_urlencoded_tuple("statsDataId", "0003448237")
+                .form_urlencoded_tuple("dataSetId", "estat-api-test")
+                .form_urlencoded_tuple("dataSetName", "estat-api test")
+                .form_urlencoded_tuple("openSpecified", "0")
+                .form_urlencoded_tuple("cdArea", "13000")
+                .form_urlencoded_tuple("lvTab", "1")
+                .form_urlencoded_tuple("cdTimeFrom", "1601")
+                .form_urlencoded_tuple("cdTimeTo", "max");
             then.status(200)
                 .header("content-type", "application/xml;charset=utf-8")
                 .body(POST_DATASET);
@@ -643,8 +643,8 @@ async fn post_dataset_register_and_delete() {
         .mock_async(|when, then| {
             when.method(POST)
                 .path("/postDataset")
-                .x_www_form_urlencoded_tuple("processMode", "D")
-                .x_www_form_urlencoded_tuple("dataSetId", "estat-api-test");
+                .form_urlencoded_tuple("processMode", "D")
+                .form_urlencoded_tuple("dataSetId", "estat-api-test");
             then.status(200)
                 .body(POST_DATASET.replace(r#"mode="add""#, r#"mode="delete""#));
         })
